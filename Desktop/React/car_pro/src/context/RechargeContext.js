@@ -19,7 +19,7 @@ export const RechargeProvider = ({ children }) => {
 
   const fetchPlans = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/plans');
+      const response = await fetch('https://new-repo-192n.onrender.com/api/plans');
       const data = await response.json();
       if (Array.isArray(data)) {
         setPlans(data);
@@ -47,7 +47,7 @@ export const RechargeProvider = ({ children }) => {
 
   const updatePlan = async (updatedPlan) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/plans/${updatedPlan.id}`, {
+      const response = await fetch(`https://new-repo-192n.onrender.com/api/plans/${updatedPlan.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updatedPlan)
@@ -66,7 +66,7 @@ export const RechargeProvider = ({ children }) => {
 
   const addPlan = async (newPlan) => {
     try {
-      const response = await fetch('http://localhost:5000/api/plans', {
+      const response = await fetch('https://new-repo-192n.onrender.com/api/plans', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newPlan)
