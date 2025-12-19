@@ -1,10 +1,8 @@
 import axios from 'axios';
 
-// Use production URL by default, fallback to localhost for development
-const API_URL = process.env.REACT_APP_API_URL ||
-  (process.env.NODE_ENV === 'production'
-    ? 'https://new-repo-192n.onrender.com/api'
-    : 'http://localhost:5000/api');
+// Hardcoded production backend URL for deployment
+// Change to 'http://localhost:5000/api' for local development
+const API_URL = 'https://new-repo-192n.onrender.com/api';
 
 const axiosInstance = axios.create({
   baseURL: API_URL,
