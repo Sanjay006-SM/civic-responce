@@ -8,7 +8,7 @@ import userIcon from '../assets/icons/user.svg';
 import paymentIcon from '../assets/icons/payment.svg';
 import successIcon from '../assets/icons/success.svg';
 import warningIcon from '../assets/icons/warning.svg';
-import axios from 'axios';
+import axiosInstance from '../api/axiosConfig';
 import '../styles/Admin.css';
 
 function Admin() {
@@ -35,12 +35,9 @@ function Admin() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const token = localStorage.getItem('authToken');
-        const config = { headers: { Authorization: `Bearer ${token}` } };
-
         const [usersRes, txnsRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/auth/users', config),
-          axios.get('http://localhost:5000/api/history', config)
+          axiosInstance.get('/auth/users'),
+          axiosInstance.get('/history')
         ]);
 
         setUsers(usersRes.data);
@@ -74,10 +71,7 @@ function Admin() {
   const deletePlan = async (id) => {
     if (!window.confirm('Are you sure you want to delete this plan?')) return;
     try {
-      const token = localStorage.getItem('authToken');
-      await axios.delete(`http://localhost:5000/api/plans/${id}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await axiosInstance.delete(`/plans/${id}`);
       fetchPlans();
     } catch (err) {
       alert('Failed to delete plan');
@@ -87,10 +81,7 @@ function Admin() {
   const deleteUser = async (id) => {
     if (!window.confirm('Are you sure you want to delete this user?')) return;
     try {
-      const token = localStorage.getItem('authToken');
-      await axios.delete(`http://localhost:5000/api/auth/users/${id}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await axiosInstance.delete(`/auth/users/${id}`);
       setUsers(users.filter(u => u._id !== id));
     } catch (err) {
       alert('Failed to delete user');
@@ -306,7 +297,7 @@ function Admin() {
                   </div>
 
                   <div className="plans-preview-grid">
-                    {plans.map(plan => (
+                    {Array.isArray(plans) && plans.map(plan => (
                       <div key={plan.id} className={`admin-plan-card ${plan.operator.toLowerCase()}`}>
                         <div className="admin-plan-header">
                           <span className="plan-operator-tag">{plan.operator}</span>

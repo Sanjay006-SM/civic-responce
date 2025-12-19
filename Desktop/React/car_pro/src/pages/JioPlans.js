@@ -19,7 +19,7 @@ const JioPlans = () => {
   }, []);
 
   const selectedOperator = localStorage.getItem('jioOperator') || 'Jio';
-  const filteredPlans = plans.filter(plan => plan.operator === selectedOperator);
+  const filteredPlans = Array.isArray(plans) ? plans.filter(plan => plan.operator === selectedOperator) : [];
 
   // Removed hardcoded jioplans array as it is now in context
 

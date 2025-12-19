@@ -21,9 +21,15 @@ export const RechargeProvider = ({ children }) => {
     try {
       const response = await fetch('http://localhost:5000/api/plans');
       const data = await response.json();
-      setPlans(data);
+      if (Array.isArray(data)) {
+        setPlans(data);
+      } else {
+        console.error('Received non-array plans data:', data);
+        setPlans([]); // Fallback to empty array
+      }
     } catch (error) {
       console.error('Failed to fetch plans:', error);
+      setPlans([]); // Fallback to empty array on network error
     }
   };
 
